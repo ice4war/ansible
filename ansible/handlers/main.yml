@@ -1,0 +1,18 @@
+---
+- name: Restart Nginx
+  ansible.builtin.service:
+    name: nginx
+    state: reloaded
+    enabled: true
+
+- name: Restart Node Exporter
+  ansible.builtin.service:
+    name: node-exporter
+    state: reloaded
+    enabled: true
+
+- name: Restart Nginx Exporter
+  ansible.builtin.service:
+    name: nginx-exporter
+    state: reloaded
+    enabled: true

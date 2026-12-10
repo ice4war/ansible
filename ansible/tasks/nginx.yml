@@ -1,0 +1,43 @@
+---
+- name: Installing Nginx
+  ansible.builtin.apt:
+    update_cache: false
+    name:
+      - nginx
+    state: present
+
+- name: Copying Cert files
+  copy:
+    src: "{{item.src}}"
+    dest: "{{item.dest}}"
+    owner: root
+    group: root
+  loop:
+    - src: "{{source.key}}"
+      dest: "{{dest.key}}"
+    - src: "{{source.pem}}"
+      dest: "{{dest.pem}}"
+
+- name: Copying Web files
+  when: "'web_servers' in group_names"
+  copy:
+    src: "{{source.data}}"
+    dest: "{{dest.data}}"
+
+- name: Copying Nginx config
+  copy:
+    force: true
+    src: "{{source.config}}"
+    dest: "{{dest.config}}"
+  when: "'web_servers' in group_names"
+  notify:
+    - Restart Nginx
+
+- name: Copying LB config
+  copy:
+    force: true
+    src: "{{source.lb_config}}"
+    dest: "{{dest.config}}"
+  when: "'lb' in group_names"
+  notify:
+    - Restart Nginx

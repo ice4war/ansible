@@ -1,0 +1,19 @@
+---
+- name: Setup Web servers
+  become: true
+  gather_facts: false
+  hosts: all
+  vars_files:
+    - vars/nginx_vars.yml
+    - vars/monitoring_vars.yml
+
+  handlers:
+    - name: Import handlers
+      ansible.builtin.import_tasks: handlers/main.yml
+
+  tasks:
+    - name: Run Observability
+      import_tasks: tasks/monitoring.yml
+
+    - name: Run Nginx Setup
+      import_tasks: tasks/nginx.yml

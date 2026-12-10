@@ -1,0 +1,19 @@
+[Unit]
+Description={{ node_exporter_description | default('Node Exporter') }}
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User={{ node_exporter_user | default('prometheus') }}
+Group={{ node_exporter_group | default('prometheus') }}
+ExecStart={{ node_exporter_bin_path | default('/usr/local/bin/node_exporter') }}{% if node_exporter_cli_args is defined %} {{ node_exporter_cli_args }}{% endif %}
+
+ExecReload=/bin/kill -HUP $MAINPID
+Restart={{ node_exporter_restart | default('on-abnormal') }}
+KillMode=mixed
+
+NoNewPrivileges={{ node_exporter_no_new_privileges | default('on') }}
+
+[Install]
+WantedBy=multi-user.target

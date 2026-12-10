@@ -1,0 +1,12 @@
+dest:
+  key: /etc/ssl/private/pokemon.key
+  pem: /etc/ssl/certs/pokemon.pem
+  data: /usr/share/nginx/html/
+  config: /etc/nginx/nginx.conf
+
+source:
+  key: files/certs/pokemon.key
+  pem: files/certs/pokemon.pem
+  data: files/app/
+  config: files/nginx.conf
+  lb_config: files/nginx_lb.conf

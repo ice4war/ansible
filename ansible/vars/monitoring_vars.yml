@@ -1,0 +1,12 @@
+exporters:
+  node:
+    url: https://github.com/prometheus/node_exporter/releases/download/v
+    ver: 1.11.1
+    arch: amd64
+  nginx:
+    url: https://github.com/nginx/nginx-prometheus-exporter/releases/download/v
+    ver: 1.5.4
+    arch: amd64
+monitoring:
+  user: prometheus
+  group: prometheus

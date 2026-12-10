@@ -1,0 +1,5 @@
+notes.md
+.zed
+ansible/files/app/
+.terraform*
+terraform*
