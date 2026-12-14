@@ -1,12 +1,13 @@
 ---
 - name: Installing Nginx
-  ansible.builtin.apt:
+  ansible.builtin.package:
     update_cache: false
     name:
       - nginx
     state: present
 
 - name: Copying Cert files
+  when: "'lb' in group_names"
   copy:
     src: "{{item.src}}"
     dest: "{{item.dest}}"
@@ -34,9 +35,9 @@
     - Restart Nginx
 
 - name: Copying LB config
-  copy:
+  ansible.builtin.template:
     force: true
-    src: "{{source.lb_config}}"
+    src: "templates/lb.conf.j2"
     dest: "{{dest.config}}"
   when: "'lb' in group_names"
   notify:

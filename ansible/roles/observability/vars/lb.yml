@@ -1,0 +1,1 @@
+nginx_exporter_scrape_uri: "https://127.0.0.1:443/stub_status"

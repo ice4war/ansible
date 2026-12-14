@@ -1,3 +1,4 @@
+#SPDX-License-Identifier: MIT-0
 ---
 - name: Observability Group Creation
   ansible.builtin.group:
@@ -42,8 +43,11 @@
   loop:
     - src: "/tmp/node_exporter-{{exporters.node.ver}}.linux-{{exporters.node.arch}}/node_exporter"
     - src: "/tmp/nginx-prometheus-exporter"
+- ansible.builtin.include_vars:
+    file: vars/lb.yml
+  when: "'lb' in group_names"
 
-- name: Configuring Node Exporter Services
+- name: Configuring Exporter Services
   ansible.builtin.template:
     src: "{{item.src}}"
     dest: "{{item.dest}}"
@@ -58,32 +62,3 @@
   notify:
     - Restart Node Exporter
     - Restart Nginx Exporter
-
-# - ansible.builtin.systemd_service:
-#     daemon-reload: true
-#   changed_when: true
-
-# - name: Create Exporter Service
-#   ansible.builtin.copy:
-#     mode: "0644"
-#     owner: root
-#     group: root
-#     content: |
-#       [Unit]
-#       Description=Node Exporter
-
-#       [Service]
-#       Type=simple
-#       User=prometheus
-#       Group=prometheus
-#       ExecStart=/usr/local/bin/node_exporter
-#       ExecReload=/bin/kill -HUP $MAINPID
-#       Restart=on-abnormal
-#       KillMode=mixed
-
-#       NoNewPrivileges=on
-
-#       [Install]
-#       WantedBy=multi-user.target
-
-#     dest: /usr/lib/systemd/system/node-exporter.service

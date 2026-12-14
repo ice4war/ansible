@@ -4,16 +4,15 @@
   gather_facts: false
   hosts: all
   vars_files:
-    - vars/nginx_vars.yml
-    - vars/monitoring_vars.yml
-
-  handlers:
-    - name: Import handlers
-      ansible.builtin.import_tasks: handlers/main.yml
+    - vars/nginx.yml
 
   tasks:
-    - name: Run Observability
-      import_tasks: tasks/monitoring.yml
+    - name: Setup Nginx
+      ansible.builtin.include_role:
+        name: nginx
+        defaults_from: main.yml
 
-    - name: Run Nginx Setup
-      import_tasks: tasks/nginx.yml
+    - name: Include Monitoring
+      ansible.builtin.include_role:
+        name: observability
+        defaults_from: main.yml

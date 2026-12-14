@@ -7,7 +7,7 @@ Wants=network-online.target
 Type=simple
 User={{ nginx_exporter_user | default('prometheus') }}
 Group={{ nginx_exporter_group | default('prometheus') }}
-ExecStart={{ nginx_exporter_bin_path | default('/usr/local/bin/nginx-prometheus-exporter') }} --nginx.scrape-uri=http://127.0.0.1:80/stub_status
+ExecStart={{ nginx_exporter_bin_path | default('/usr/local/bin/nginx-prometheus-exporter') }} --nginx.scrape-uri={{ nginx_exporter_scrape_uri | default('http://127.0.0.1:80/stub_status') }}
 
 ExecReload=/bin/kill -HUP $MAINPID
 Restart=on-abnormal

@@ -1,3 +1,7 @@
+#SPDX-License-Identifier: MIT-0
+---
+# defaults file for roles/observability
+#SPDX-License-Identifier: MIT-0
 exporters:
   node:
     url: https://github.com/prometheus/node_exporter/releases/download/v

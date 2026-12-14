@@ -1,3 +1,5 @@
+#SPDX-License-Identifier: MIT-0
+---
 dest:
   key: /etc/ssl/private/pokemon.key
   pem: /etc/ssl/certs/pokemon.pem
@@ -9,4 +11,3 @@ source:
   pem: files/certs/pokemon.pem
   data: files/app/
   config: files/nginx.conf
-  lb_config: files/nginx_lb.conf
